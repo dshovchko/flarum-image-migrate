@@ -20,8 +20,10 @@ A Flarum extension that detects external images in posts and helps migrate them 
 ## Installation
 
 ```bash
-composer require dshovchko/flarum-image-migrate
+composer require dshovchko/flarum-image-migrate:^2.0
 ```
+
+> For Flarum 1.x support, use version `^1.2`: `composer require dshovchko/flarum-image-migrate:^1.2`
 
 ## Usage
 
@@ -132,8 +134,8 @@ Domains in the allowed origins list are considered "internal" and won't be flagg
 
 ## Requirements
 
-- Flarum ^1.0
-- PHP 7.4+
+- Flarum ^2.0
+- PHP 8.3+
 
 ## Release Checklist
 

@@ -33,7 +33,7 @@ class CheckImagesCommand extends AbstractCommand
         $this->snapGrabClient = $snapGrabClient;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         $this->setName('image-migrate:check')
              ->setDescription('Check posts for external images')
@@ -45,7 +45,7 @@ class CheckImagesCommand extends AbstractCommand
              ->addOption('scale', null, InputOption::VALUE_REQUIRED, 'Scale factor to use when migrating images (default 1.01)');
     }
 
-    protected function fire()
+    protected function fire(): int
     {
         $discussionId = $this->input->getOption('discussion');
         $postId = $this->input->getOption('post');
@@ -56,12 +56,12 @@ class CheckImagesCommand extends AbstractCommand
 
         if (!$postId && !$discussionId && !$all) {
             $this->error('Please specify one of: --discussion=<id>, --post=<id>, or --all');
-            return 1;
+            return self::FAILURE;
         }
 
         if (($postId && $all) || ($discussionId && $all) || ($postId && $discussionId)) {
             $this->error('Please specify a single scope: --discussion, --post, or --all.');
-            return 1;
+            return self::FAILURE;
         }
 
         $externalImages = [];
@@ -79,14 +79,14 @@ class CheckImagesCommand extends AbstractCommand
             if ($scaleOption !== null) {
                 if (!is_numeric($scaleOption)) {
                     $this->error('Scale factor must be a numeric value.');
-                    return 1;
+                    return self::FAILURE;
                 }
 
                 $scaleFactor = (float) $scaleOption;
 
                 if ($scaleFactor <= 0) {
                     $this->error('Scale factor must be a positive number.');
-                    return 1;
+                    return self::FAILURE;
                 }
             }
 
@@ -94,6 +94,8 @@ class CheckImagesCommand extends AbstractCommand
         }
 
         $this->displayResults($externalImages, $mailto);
+
+        return self::SUCCESS;
     }
 
     protected function checkPost(int $postId): array

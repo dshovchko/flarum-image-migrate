@@ -24,18 +24,18 @@ class ScheduledCheckImagesCommand extends CheckImagesCommand
         $this->settings = $settings;
     }
 
-    protected function configure()
+    protected function configure(): void
     {
         parent::configure();
         $this->setName('image-migrate:scheduled-check')
              ->setDescription('Scheduled automatic check for external images (configured via admin panel)');
     }
 
-    protected function fire()
+    protected function fire(): int
     {
         if (!$this->isEnabled()) {
             $this->info('Scheduled external images checks are disabled.');
-            return;
+            return self::SUCCESS;
         }
 
         $this->info('Running scheduled external images check...');
@@ -47,8 +47,10 @@ class ScheduledCheckImagesCommand extends CheckImagesCommand
             $this->input->setOption('mailto', $emails);
         }
 
-        parent::fire();
+        $exitCode = parent::fire();
         $this->info('Scheduled check completed.');
+
+        return $exitCode;
     }
 
     public function isEnabled(): bool
