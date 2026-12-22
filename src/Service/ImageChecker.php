@@ -42,7 +42,7 @@ class ImageChecker
         $externalImages = [];
 
         foreach ($posts as $post) {
-            $images = $this->extractImages($post->getParsedContentAttribute());
+            $images = $this->extractImages((string) $post->getParsedContentAttribute());
             
             foreach ($images as $imageUrl) {
                 if (!$this->isAllowedOrigin($imageUrl, $allowedOrigins)) {

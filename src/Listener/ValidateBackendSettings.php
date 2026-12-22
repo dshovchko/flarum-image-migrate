@@ -4,8 +4,8 @@ namespace Dshovchko\ImageMigrate\Listener;
 
 use Dshovchko\ImageMigrate\SnapGrab\HealthCheckException;
 use Dshovchko\ImageMigrate\SnapGrab\SnapGrabClient;
+use Flarum\Foundation\ValidationException;
 use Flarum\Settings\Event\Saving;
-use Illuminate\Validation\ValidationException;
 
 class ValidateBackendSettings
 {

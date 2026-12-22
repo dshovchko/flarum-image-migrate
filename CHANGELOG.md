@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.0.0] - 2026-12-22
+### Changed
+- Update extension for Flarum 2.0 (`flarum/core: ^2.0`, PHP `^8.3`).
+- Migrate admin settings registration from `app.extensionData` to `Extend.Admin` (`flarum-webpack-config` v3, `flarum-tsconfig` v2).
+- Update `admin.less` form background to `var(--body-bg)` for native Flarum 2.0 dark mode support.
+- Update console commands (`configure(): void`, `fire(): int`) for Symfony Console 7 / PHP 8.3+ strict signatures.
+
+### Fixed
+- Use `Flarum\Foundation\ValidationException` in `ValidateBackendSettings` for Laravel 13 compatibility.
+
 ## [1.2.0] - 2025-12-07
 ### Added
 - Migrations now stop when the SnapGrab backend reports a duplicate upload (HTTP 208) and surface both the original external URL and the already-hosted optimized asset so moderators can reconcile the post manually.

@@ -1,2 +1,9 @@
 vendor/
 composer.lock
+js/node_modules/
+js/dist-typings/
+.DS_Store
+.idea/
+*.swp
+*.swo
+*~
